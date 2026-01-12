@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gran Rifa</title>
+  <meta name="description" content="Gran Rifa — elige tus boletos del 0001 al 1000 y confirma por WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <div class="brand">
+        <div class="brand__mark">GR</div>
+        <div class="brand__text">
+          <div class="brand__title">Gran Rifa</div>
+          <div class="brand__sub">Boletos 0001–1000 · $50 MXN</div>
+        </div>
+      </div>
+
+      <a class="btn btn--ghost" href="#boletos">
+        Elegir boletos
+      </a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero__left">
+        <div class="pill">
+          <span class="dot dot--ok"></span> Sorteo EN VIVO al venderse los 1000 boletos
+        </div>
+
+        <h1>Participa y gana en grande 🎟️</h1>
+        <p class="lead">
+          Elige tus boletos del <strong>0001</strong> al <strong>1000</strong>. Al finalizar, se abre WhatsApp con tu mensaje listo para enviarlo.
+        </p>
+
+        <div class="stats">
+          <div class="stat stat--ok">
+            <div class="stat__label">Disponibles</div>
+            <div class="stat__value" id="statAvailable">—</div>
+          </div>
+          <div class="stat stat--warn">
+            <div class="stat__label">Apartados</div>
+            <div class="stat__value" id="statHeld">—</div>
+          </div>
+          <div class="stat stat--bad">
+            <div class="stat__label">Pagados</div>
+            <div class="stat__value" id="statPaid">0</div>
+          </div>
+        </div>
+
+        <div class="card note">
+          <div class="note__title">📌 Importante</div>
+          <ul>
+            <li>Apartado visual por <strong>15 minutos</strong> al enviar tu mensaje por WhatsApp.</li>
+            <li>Válido únicamente con boleto pagado.</li>
+            <li>Una vez realizado el sorteo no hay cambios.</li>
+          </ul>
+        </div>
+
+        <div class="cta">
+          <a class="btn btn--primary" href="#boletos">Elegir boletos</a>
+          <a class="btn btn--ghost" href="#como">Cómo funciona</a>
+        </div>
+      </div>
+
+      <div class="hero__right">
+        <div class="prizeGrid">
+          <article class="prize">
+            <div class="prize__top">
+              <div class="badge badge--gold">1er premio</div>
+              <div class="prize__name">iPhone 17 Pro Max</div>
+            </div>
+            <img class="prize__img" src="./assets/iphone.jpeg" alt="iPhone 17 Pro Max" loading="lazy">
+          </article>
+
+          <article class="prize">
+            <div class="prize__top">
+              <div class="badge badge--sky">2do premio</div>
+              <div class="prize__name">Alexa</div>
+            </div>
+            <img class="prize__img" src="./assets/alexa.jpeg" alt="Alexa" loading="lazy">
+          </article>
+
+          <article class="prize">
+            <div class="prize__top">
+              <div class="badge badge--emerald">3er premio</div>
+              <div class="prize__name">$1,000 MXN</div>
+            </div>
+            <img class="prize__img" src="./assets/cash.jpeg" alt="$1,000 MXN" loading="lazy">
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how" id="como">
+      <h2>Cómo funciona</h2>
+      <div class="howGrid">
+        <div class="howCard">
+          <div class="howCard__num">1</div>
+          <div>
+            <div class="howCard__title">Elige tus boletos</div>
+            <div class="howCard__desc">Busca por número, selecciona un rango o elige al azar.</div>
+          </div>
+        </div>
+        <div class="howCard">
+          <div class="howCard__num howCard__num--warn">2</div>
+          <div>
+            <div class="howCard__title">Ingresa tus datos</div>
+            <div class="howCard__desc">Nombre y WhatsApp para que tu mensaje salga completo.</div>
+          </div>
+        </div>
+        <div class="howCard">
+          <div class="howCard__num howCard__num--sky">3</div>
+          <div>
+            <div class="howCard__title">Envía por WhatsApp</div>
+            <div class="howCard__desc">Se abre WhatsApp con el mensaje listo para enviarlo.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TICKETS -->
+    <section class="tickets" id="boletos">
+      <div class="tickets__head">
+        <div>
+          <h2>Selecciona tus boletos</h2>
+          <p class="muted">Boletos del 0001 al 1000 · Apartado visual 15 min</p>
+        </div>
+        <div class="legend">
+          <span class="legend__item"><span class="chip chip--ok"></span> Disponible</span>
+          <span class="legend__item"><span class="chip chip--warn"></span> Apartado</span>
+          <span class="legend__item"><span class="chip chip--bad"></span> Pagado</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <label>Buscar número</label>
+          <div class="row">
+            <input id="searchInput" inputmode="numeric" placeholder="Ej. 0456" maxlength="4" />
+            <button class="btn btn--ghost" id="btnGo">Ir</button>
+          </div>
+        </div>
+
+        <div class="control">
+          <label>Rango</label>
+          <div class="row">
+            <input id="rangeFrom" inputmode="numeric" placeholder="0001" maxlength="4" />
+            <input id="rangeTo" inputmode="numeric" placeholder="0100" maxlength="4" />
+            <button class="btn btn--primary" id="btnRange">Agregar</button>
+          </div>
+          <div class="hint">Agrega solo disponibles (máx. 20 por registro).</div>
+        </div>
+
+        <div class="control">
+          <label>Al azar</label>
+          <div class="row">
+            <button class="btn btn--ghost" id="btnRand1">1</button>
+            <button class="btn btn--ghost" id="btnRand5">5</button>
+            <button class="btn btn--ghost" id="btnRand10">10</button>
+          </div>
+        </div>
+
+        <div class="control control--wide">
+          <label>Páginas</label>
+          <div class="pages" id="pages"></div>
+        </div>
+      </div>
+
+      <div class="ticketGrid" id="ticketGrid" aria-live="polite"></div>
+
+      <div class="checkout">
+        <div class="checkout__left">
+          <div class="checkout__price">
+            <div class="muted">Total a pagar</div>
+            <div class="big" id="totalPrice">$0 MXN</div>
+            <div class="hint">$50 por boleto · Máximo 20</div>
+          </div>
+
+          <div class="selectedList" id="selectedList"></div>
+        </div>
+
+        <div class="checkout__right">
+          <div class="card form">
+            <div class="form__title">Tus datos</div>
+
+            <label>Nombre completo</label>
+            <input id="nameInput" placeholder="Ej. Alonso Hernández" />
+
+            <label>Tu WhatsApp</label>
+            <input id="phoneInput" inputmode="tel" placeholder="Ej. +524776792321" />
+
+            <button class="btn btn--primary btn--wide" id="btnWhatsApp" disabled>
+              WHATSAPP
+            </button>
+
+            <div class="hint">
+              Al presionar <strong>WHATSAPP</strong>, se abre WhatsApp con tu mensaje listo.
+              Tus boletos quedan apartados <strong>15 min</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer__grid">
+        <div>
+          <div class="footer__title">Gran Rifa</div>
+          <div class="muted">Sorteo en vivo al venderse todos los boletos (1000/1000).</div>
+        </div>
+        <div>
+          <div class="footer__title">Pago</div>
+          <div class="muted">Transferencia, depósito o efectivo (te respondo por WhatsApp).</div>
+        </div>
+        <div>
+          <div class="footer__title">Aviso</div>
+          <div class="muted">Válido únicamente con boleto pagado. Al participar aceptas las bases.</div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
